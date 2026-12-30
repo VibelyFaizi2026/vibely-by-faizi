@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090713"><title>Vibely by Faizi</title>
+<style>
+:root{--bg:#090713;--panel:#171326;--muted:#aaa2bb;--pink:#ff2c9c;--purple:#8c42ff;--cyan:#19d8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.app{max-width:520px;height:100dvh;margin:auto;position:relative;background:#090713;overflow:hidden;display:flex;flex-direction:column}
+header{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#0d0a18;border-bottom:1px solid #ffffff14;z-index:4}
+.brand{font-weight:1000;font-size:24px;letter-spacing:-1px;background:linear-gradient(90deg,#ff38ad,#9b5cff,#20dfff);-webkit-background-clip:text;color:transparent}
+.by{font-size:10px;color:#f6c75b;text-align:right;font-weight:800}
+.headerbtn{border:0;background:#211932;color:#fff;border-radius:12px;padding:9px 11px;font-weight:800}
+main{flex:1;min-height:0;position:relative}
+.page{height:100%;display:none;overflow:auto}.page.active{display:block}
+.feedtabs{height:43px;display:flex;align-items:center;justify-content:center;gap:24px;background:#090713;position:relative;z-index:4}
+.feedtab{border:0;background:none;color:#aaa2bb;font-weight:800;font-size:14px;padding:8px 2px;border-bottom:2px solid transparent}
+.feedtab.active{color:#fff;border-bottom-color:#ff36a9}
+.feed{height:calc(100% - 43px);position:relative;background:#171326;overflow:hidden}
+.videoarea{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#6240a0,#211735 48%,#090713);display:flex;align-items:center;justify-content:center}
+.demo-art{font-size:100px;text-shadow:0 10px 40px #0008;filter:drop-shadow(0 0 25px #c14dff)}
+.demo-caption{position:absolute;top:20%;text-align:center;font-size:24px;font-weight:900;text-shadow:0 3px 12px #000}
+.demo-caption small{display:block;font-size:13px;font-weight:500;margin-top:7px;color:#eee}
+.videoarea video{width:100%;height:100%;object-fit:cover}
+.videoarea:has(video){background:#000}
+.vignette{position:absolute;inset:0;background:linear-gradient(transparent 55%,#000b 100%);pointer-events:none}
+.info{position:absolute;bottom:25px;left:14px;right:82px;z-index:2;text-shadow:0 2px 6px #000}
+.user{font-weight:900;font-size:15px}.desc{font-size:13px;margin-top:6px;line-height:1.4}
+.actions{position:absolute;right:12px;bottom:82px;z-index:3;display:flex;flex-direction:column;gap:18px;align-items:center}
+.action{background:#171326b8;border:1px solid #ffffff25;border-radius:18px;width:52px;height:52px;color:#fff;font-size:23px;display:grid;place-items:center}
+.action small{font-size:10px;display:block;margin-top:-7px;font-weight:800}
+.actionwrap{display:flex;flex-direction:column;align-items:center;gap:3px}
+.bottom{height:66px;display:flex;justify-content:space-around;align-items:center;background:#100d1b;border-top:1px solid #ffffff18;z-index:5}
+.nav{border:0;background:none;color:#a9a1b7;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:55px}
+.nav b{font-size:22px}.nav.active{color:#ff4db3}.nav.upload b{background:linear-gradient(120deg,var(--pink),var(--purple),var(--cyan));color:white;border-radius:12px;padding:2px 17px;font-size:25px}
+.section{padding:18px}.section h2{margin:4px 0 15px}.muted{color:var(--muted);font-size:13px}
+.search{width:100%;padding:13px 15px;border-radius:14px;border:1px solid #ffffff22;background:#1a1528;color:white;font-size:15px}
+.card{background:#171326;border:1px solid #ffffff18;border-radius:17px;padding:14px;margin:12px 0}
+.primary{border:0;background:linear-gradient(100deg,var(--pink),var(--purple),#287dff);color:white;padding:13px 18px;border-radius:14px;font-weight:900;font-size:15px}
+.secondary{border:1px solid #ffffff2b;background:#211a31;color:white;padding:11px 14px;border-radius:13px;font-weight:800}
+.row{display:flex;gap:10px;align-items:center}.grow{flex:1}.avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff39a8,#7a49ff,#20dfff);font-size:22px}
+.profilehead{text-align:center;padding:25px 10px}.profilehead .avatar{width:76px;height:76px;margin:auto;font-size:34px}
+.stats{display:flex;justify-content:center;gap:35px;margin:18px}.stats b{display:block;font-size:20px}.stats span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.tile{aspect-ratio:3/4;background:linear-gradient(145deg,#4c236c,#111);display:grid;place-items:center;font-size:35px;overflow:hidden}.tile video{width:100%;height:100%;object-fit:cover}
+.modal{position:absolute;inset:0;background:#000b;z-index:10;display:none;align-items:flex-end}.modal.show{display:flex}.sheet{width:100%;background:#171326;border-radius:22px 22px 0 0;padding:20px;max-height:85%;overflow:auto}.sheet h3{margin:0 0 14px}.field{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff25;background:#0f0b19;color:#fff;margin:7px 0 12px;font:inherit}
+.comment{padding:10px 0;border-bottom:1px solid #ffffff14;font-size:14px}.toast{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:12px;font-size:13px;z-index:20;display:none;white-space:nowrap}
+.empty{text-align:center;padding:45px 15px;color:var(--muted)}
+</style></head>
+<body><div class="app">
+<header><div><div class="brand">Vibely</div><div class="by">BY FAIZI 👑</div></div><button class="headerbtn" id="searchTop">⌕ تلاش</button></header>
+
+<div id="authScreen" style="position:absolute;inset:58px 0 66px;z-index:30;background:#090713;display:flex;align-items:center;justify-content:center;padding:22px;overflow:auto">
+  <div style="width:100%;max-width:420px;background:#171326;border:1px solid #ffffff22;border-radius:22px;padding:22px;box-shadow:0 20px 60px #0008">
+    <div style="text-align:center;margin-bottom:18px">
+      <div class="brand" style="font-size:34px">Vibely</div>
+      <div class="by">BY FAIZI 👑</div>
+      <p class="muted">اپنا اکاؤنٹ بنائیں یا لاگ اِن کریں</p>
+    </div>
+    <div class="row" style="margin-bottom:12px">
+      <button class="secondary grow" id="showLogin" type="button">لاگ اِن</button>
+      <button class="primary grow" id="showSignup" type="button">سائن اَپ</button>
+    </div>
+    <label class="muted" for="authEmail">ای میل</label>
+    <input class="field" id="authEmail" type="email" autocomplete="email" placeholder="name@example.com">
+    <label class="muted" for="authPassword">پاس ورڈ</label>
+    <input class="field" id="authPassword" type="password" autocomplete="current-password" placeholder="کم از کم 6 حروف">
+    <div id="signupNameWrap" style="display:none">
+      <label class="muted" for="authName">آپ کا نام</label>
+      <input class="field" id="authName" type="text" autocomplete="name" placeholder="اپنا نام لکھیں">
+      <label class="muted" for="authUsername">یوزر نیم</label>
+      <input class="field" id="authUsername" type="text" autocomplete="username" placeholder="مثلاً faizi123">
+    </div>
+    <button class="primary" id="authSubmit" style="width:100%;margin-top:6px">لاگ اِن کریں</button>
+    <p id="authMessage" class="muted" style="line-height:1.5;margin-bottom:0">ای میل اور پاس ورڈ درج کریں۔</p>
+  </div>
+</div>
+
+<main>
+<section class="page active" id="home">
+ <div class="feedtabs"><button class="feedtab" data-feed="friends">دوست</button><button class="feedtab" data-feed="following">فالوونگ</button><button class="feedtab active" data-feed="forYou">آپ کے لیے</button></div>
+ <div id="feedList"></div>
+</section>
+<section class="page" id="discover"><div class="section"><h2>🔎 دریافت کریں</h2><input id="searchInput" class="search" placeholder="ویڈیوز یا صارف تلاش کریں..."><div id="discoverResults" class="grid" style="margin-top:15px"></div></div></section>
+<section class="page" id="friends"><div class="section"><h2>👥 دوست</h2><p class="muted">اپنے دوستوں کو تلاش کریں اور ان کی ویڈیوز دیکھیں۔</p><input class="search" id="friendSearch" placeholder="دوست تلاش کریں..."><div class="card row"><div class="avatar">✨</div><div class="grow"><b>@vibely</b><div class="muted">Vibely کمیونٹی</div></div><button class="secondary followFriend">فالو</button></div><div class="card row"><div class="avatar">👑</div><div class="grow"><b>@faizi_vibely</b><div class="muted">آپ کا پروفائل</div></div><button class="secondary">آپ</button></div></div></section>
+<section class="page" id="inbox"><div class="section"><h2>📩 ان باکس</h2><div class="card">ابھی کوئی نیا پیغام نہیں۔<div class="muted">دوستوں سے رابطہ جلد شامل ہوگا۔</div></div></div></section>
+<section class="page" id="live"><div class="section"><h2>🔴 Vibely Live</h2><p class="muted">لائیو آئیں، اپنے دوستوں سے بات کریں اور ناظرین سے ملیں۔</p><div class="card"><video id="livePreview" autoplay muted playsinline style="display:none;width:100%;max-height:360px;object-fit:cover;border-radius:14px;background:#000"></video><div id="livePlaceholder" style="text-align:center;padding:30px 8px;font-size:62px">🔴</div><button class="primary" id="goLive" style="width:100%">لائیو شروع کریں</button><button class="secondary" id="stopLive" style="width:100%;display:none;margin-top:9px">لائیو بند کریں</button><p class="muted" id="liveStatus">کیمرہ آن کرنے کے لیے بٹن دبائیں۔</p></div><h3>ابھی مقبول لائیوز</h3><div class="card row"><div class="avatar">🎤</div><div class="grow"><b>Vibely Music Room</b><div class="muted">نمونہ لائیو روم</div></div><span>🔴 LIVE</span></div><div class="card row"><div class="avatar">🎮</div><div class="grow"><b>Gaming Zone</b><div class="muted">نمونہ لائیو روم</div></div><span>🔴 LIVE</span></div><p class="muted">نوٹ: یہ ابھی کیمرہ پریویو ڈیمو ہے۔ دوسرے صارفین تک حقیقی لائیو ویڈیو پہنچانے کے لیے آن لائن سرور اور لائیو اسٹریمنگ سروس جوڑنی ہوگی۔</p></div></section>
+<section class="page" id="profile"><div class="profilehead"><div class="avatar">👑</div><h2 id="profileName">Faizi</h2><div class="muted">@faizi_vibely</div><div class="stats"><div><b id="postCount">0</b><span>ویڈیوز</span></div><div><b>0</b><span>فالوورز</span></div><div><b>0</b><span>فالوونگ</span></div></div><button class="secondary" id="editProfile">پروفائل میں تبدیلی</button></div><div id="myGrid" class="grid"></div></section>
+</main>
+<nav class="bottom">
+<button class="nav active" data-page="home"><b>⌂</b>ہوم</button>
+<button class="nav" data-page="friends"><b>👥</b>دوست</button>
+<button class="nav upload" id="uploadBtn"><b>＋</b>کیمرہ</button>
+<button class="nav" data-page="live"><b>🔴</b>لائیو</button>
+<button class="nav" data-page="inbox"><b>▢</b>ان باکس</button>
+<button class="nav" data-page="profile"><b>♙</b>میں</button>
+</nav>
+<div class="modal" id="uploadModal"><div class="sheet"><div class="row"><h3 class="grow">اپنی ویڈیو اپلوڈ کریں</h3><button class="secondary close">✕</button></div><input class="field" type="file" id="videoFile" accept="video/*"><input class="field" id="caption" placeholder="ویڈیو کے بارے میں لکھیں..."><button class="primary" id="publish">ویڈیو پوسٹ کریں</button><p class="muted">یہ ڈیمو ویڈیو اسی موبائل/براؤزر میں عارضی طور پر دکھائے گا۔</p></div></div>
+<div class="modal" id="commentModal"><div class="sheet"><div class="row"><h3 class="grow">کمنٹس</h3><button class="secondary close">✕</button></div><div id="comments"></div><input class="field" id="commentInput" placeholder="اپنا کمنٹ لکھیں..."><button class="primary" id="sendComment">کمنٹ بھیجیں</button></div></div>
+<div class="modal" id="editModal"><div class="sheet"><div class="row"><h3 class="grow">پروفائل میں تبدیلی</h3><button class="secondary close">✕</button></div><input class="field" id="nameInput" placeholder="آپ کا نام"><button class="primary" id="saveName">محفوظ کریں</button></div></div>
+<div class="toast" id="toast"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);let posts=[
+{id:1,user:'@vibely',caption:'Vibely میں خوش آمدید! اپنی پہلی ویڈیو شیئر کریں ✨ #Vibely',emoji:'🎬',likes:128,comments:['زبردست! 🔥','Welcome to Vibely ❤️'],liked:false,src:null},
+{id:2,user:'@faizi_vibely',caption:'یہ ہے آپ کی اپنی ویڈیو کمیونٹی 👑',emoji:'🌈',likes:86,comments:['Nice!'],liked:false,src:null}
+];let currentComment=0,objectUrls=[];
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}
+function render(){ $('feedList').innerHTML=posts.map((p,i)=>`<article class="feed"><div class="videoarea">${p.src?`<video src="${p.src}" controls playsinline loop></video>`:`<div class="demo-caption">Welcome to Vibely<small>Shorts • Share • Connect</small><div class="demo-art">${p.emoji}</div></div>`}<div class="vignette"></div></div><div class="info"><div class="user">${esc(p.user)} <button class="secondary follow" style="padding:5px 9px;font-size:11px">+ فالو</button></div><div class="desc">${esc(p.caption)}</div><div class="muted">♪ Original sound - Vibely</div></div><div class="actions"><div class="actionwrap"><button class="action like" data-id="${p.id}">${p.liked?'❤️':'🤍'}</button><small>${p.likes}</small></div><div class="actionwrap"><button class="action comment" data-id="${p.id}">💬</button><small>${p.comments.length}</small></div><div class="actionwrap"><button class="action share" data-id="${p.id}">➦</button><small>شیئر</small></div></div></article>`).join('');
+document.querySelectorAll('.like').forEach(b=>b.onclick=()=>{let p=posts.find(x=>x.id==b.dataset.id);p.liked=!p.liked;p.likes+=p.liked?1:-1;render()});
+document.querySelectorAll('.comment').forEach(b=>b.onclick=()=>openComments(+b.dataset.id));
+document.querySelectorAll('.share').forEach(b=>b.onclick=()=>{let p=posts.find(x=>x.id==b.dataset.id);if(navigator.share)navigator.share({title:'Vibely',text:p.caption}).catch(()=>{});else toast('شیئر کرنے کے لیے براؤزر مینو استعمال کریں')});
+document.querySelectorAll('.follow').forEach(b=>b.onclick=()=>{b.textContent=b.textContent.includes('فالو')?'✓ فالو کر لیا':'＋ فالو';toast('فالو اس ڈیمو میں صرف ظاہری ہے')});
+$('postCount').textContent=posts.filter(p=>p.user==='@faizi_vibely').length;
+$('myGrid').innerHTML=posts.filter(p=>p.user==='@faizi_vibely').map(p=>`<div class="tile">${p.src?`<video src="${p.src}"></video>`:p.emoji}</div>`).join('')||'<div class="empty" style="grid-column:1/4">ابھی کوئی ویڈیو نہیں</div>';
+$('discoverResults').innerHTML=posts.map(p=>`<div class="tile">${p.src?`<video src="${p.src}"></video>`:p.emoji}</div>`).join('');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openComments(id){currentComment=id;$('comments').innerHTML=posts.find(p=>p.id===id).comments.map(c=>`<div class="comment">${esc(c)}</div>`).join('')||'<p class="muted">ابھی کوئی کمنٹ نہیں۔</p>';$('commentModal').classList.add('show')}
+function closeModals(){$$('.modal').forEach(m=>m.classList.remove('show'))}function $$(s){return document.querySelectorAll(s)}
+$('sendComment').onclick=()=>{let v=$('commentInput').value.trim();if(!v)return;posts.find(p=>p.id===currentComment).comments.push(v);$('commentInput').value='';openComments(currentComment);render()};
+$('uploadBtn').onclick=()=>$('uploadModal').classList.add('show');
+$('publish').onclick=()=>{let f=$('videoFile').files[0];if(!f){toast('پہلے ویڈیو منتخب کریں');return}let src=URL.createObjectURL(f);objectUrls.push(src);posts.unshift({id:Date.now(),user:'@faizi_vibely',caption:$('caption').value||'میری نئی ویڈیو ✨',emoji:'🎥',likes:0,comments:[],liked:false,src});$('videoFile').value='';$('caption').value='';closeModals();render();showPage('home');toast('ویڈیو اس ڈیمو میں شامل ہوگئی!')};
+$('editProfile').onclick=()=>$('editModal').classList.add('show');$('saveName').onclick=()=>{$('profileName').textContent=$('nameInput').value||'Faizi';closeModals();toast('نام تبدیل ہوگیا')};
+$$('.close').forEach(b=>b.onclick=closeModals);
+function showPage(id){$$('.page').forEach(p=>p.classList.toggle('active',p.id===id));$$('.nav[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id))}
+$$('.nav[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$$('.feedtab').forEach(b=>b.onclick=()=>{$$('.feedtab').forEach(t=>t.classList.toggle('active',t===b));if(b.dataset.feed==='friends')toast('دوستوں کی ویڈیوز جلد یہاں آئیں گی');else if(b.dataset.feed==='following')toast('فالو کیے گئے اکاؤنٹس کی ویڈیوز یہاں آئیں گی');});
+$$('.followFriend').forEach(b=>b.onclick=()=>{b.textContent=b.textContent==='فالو'?'✓ فالو':'فالو';});
+$('searchTop').onclick=()=>showPage('discover');$('searchInput').oninput=()=>{let q=$('searchInput').value.toLowerCase();$('discoverResults').innerHTML=posts.filter(p=>(p.caption+p.user).toLowerCase().includes(q)).map(p=>`<div class="tile">${p.src?`<video src="${p.src}"></video>`:p.emoji}</div>`).join('')};
+let liveStream=null;
+$('goLive').onclick=async()=>{try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Camera unavailable');liveStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});$('livePreview').srcObject=liveStream;$('livePreview').style.display='block';$('livePlaceholder').style.display='none';$('goLive').style.display='none';$('stopLive').style.display='block';$('liveStatus').textContent='آپ کا کیمرہ پریویو چل رہا ہے۔ یہ ابھی عوامی لائیو نہیں ہے۔';}catch(e){$('liveStatus').textContent='کیمرہ نہیں کھل سکا۔ براہِ کرم اجازت دیں اور HTTPS پر کھولیں۔';}};
+$('stopLive').onclick=()=>{if(liveStream)liveStream.getTracks().forEach(t=>t.stop());liveStream=null;$('livePreview').srcObject=null;$('livePreview').style.display='none';$('livePlaceholder').style.display='block';$('goLive').style.display='block';$('stopLive').style.display='none';$('liveStatus').textContent='لائیو بند ہے۔';};
+render();
+})();
+</script>
+<script>
+(()=>{
+  const SUPABASE_URL = "https://zkfvenkoykbseoamyspt.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_q6XbRoR9Y6dQk0DU1XAC4w_j7AFvQZD";
+  const authClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const byId = id => document.getElementById(id);
+  let authMode = "login";
+
+  function authMsg(message, isError=false) {
+    const el = byId("authMessage");
+    if (el) {
+      el.textContent = message;
+      el.style.color = isError ? "#ff8cae" : "#aaa2bb";
+    }
+  }
+  function setMode(mode) {
+    authMode = mode;
+    byId("signupNameWrap").style.display = mode === "signup" ? "block" : "none";
+    byId("authSubmit").textContent = mode === "signup" ? "اکاؤنٹ بنائیں" : "لاگ اِن کریں";
+    byId("showLogin").className = mode === "login" ? "primary grow" : "secondary grow";
+    byId("showSignup").className = mode === "signup" ? "primary grow" : "secondary grow";
+    authMsg(mode === "signup" ? "اپنا نام، یوزر نیم، ای میل اور پاس ورڈ درج کریں۔" : "ای میل اور پاس ورڈ درج کریں۔");
+  }
+  async function showApp(session) {
+    byId("authScreen").style.display = "none";
+    const user = session.user;
+    const emailName = (user.email || "Faizi").split("@")[0];
+    const username = user.user_metadata?.username || emailName;
+    byId("profileName").textContent = user.user_metadata?.full_name || username;
+    const profileLabel = document.querySelector("#profile .muted");
+    if (profileLabel) profileLabel.textContent = "@" + username;
+    try {
+      const { error } = await authClient.from("profiles").upsert({
+        id: user.id,
+        username: username,
+        full_name: user.user_metadata?.full_name || username
+      }, { onConflict: "id" });
+      if (error) console.warn("Profile save:", error.message);
+    } catch (e) { console.warn(e); }
+  }
+  async function initAuth() {
+    const { data, error } = await authClient.auth.getSession();
+    if (error) authMsg(error.message, true);
+    if (data?.session) await showApp(data.session);
+  }
+  byId("showLogin").addEventListener("click", () => setMode("login"));
+  byId("showSignup").addEventListener("click", () => setMode("signup"));
+  byId("authSubmit").addEventListener("click", async () => {
+    const email = byId("authEmail").value.trim();
+    const password = byId("authPassword").value;
+    if (!email || !password) return authMsg("ای میل اور پاس ورڈ دونوں درج کریں۔", true);
+    if (password.length < 6) return authMsg("پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے۔", true);
+    const btn = byId("authSubmit");
+    btn.disabled = true;
+    btn.textContent = "براہِ کرم انتظار کریں...";
+    try {
+      if (authMode === "signup") {
+        const fullName = byId("authName").value.trim() || email.split("@")[0];
+        const username = (byId("authUsername").value.trim() || email.split("@")[0]).toLowerCase().replace(/[^a-z0-9_]/g, "");
+        const { data, error } = await authClient.auth.signUp({
+          email, password,
+          options: { data: { full_name: fullName, username }, emailRedirectTo: "https://vibelyfaizi2026.github.io/vibely-by-faizi/vibely_by_faizi_login.html" }
+        });
+        if (error) throw error;
+        if (data.session) {
+          await showApp(data.session);
+          authMsg("اکاؤنٹ بن گیا! خوش آمدید۔");
+        } else {
+          authMsg("اکاؤنٹ بن گیا۔ اپنی ای میل کھول کر تصدیقی لنک پر کلک کریں، پھر لاگ اِن کریں۔");
+          setMode("login");
+        }
+      } else {
+        const { data, error } = await authClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        await showApp(data.session);
+      }
+    } catch (e) {
+      authMsg(e.message || "کچھ غلط ہوگیا۔ دوبارہ کوشش کریں۔", true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = authMode === "signup" ? "اکاؤنٹ بنائیں" : "لاگ اِن کریں";
+    }
+  });
+  authClient.auth.onAuthStateChange((_event, session) => {
+    if (session) showApp(session);
+    else byId("authScreen").style.display = "flex";
+  });
+  initAuth();
+})();
+</script>
+
+</body></html>
